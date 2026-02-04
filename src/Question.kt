@@ -13,26 +13,32 @@
 //    val answer: Int,
 //    val difficilty: String
 //)
+enum class Difficulty{
+    EASY,
+    MEDIUM,
+    HARD
+}
 class Question<T>(
     val questionText: String,
     val answer: T,
-    val difficilty: String
+    val difficulty: Difficulty
 )
+
 fun main(){
     val question1= Question<String>(
         "Речка спятика с ума - По домам пошла сама. ___",
         "водопровод",
-        "medium"
+        Difficulty.MEDIUM
     )
     val question2 = Question<Boolean>(
         "Небо зеленое. Правда или ложь",
         false,
-        "easy"
+        Difficulty.EASY
     )
     val question3 = Question<Int>(
         "Сколько дней между полнолуниями?",
         28,
-        "hard"
+        Difficulty.HARD
     )
     println(question1.answer)
     println(question2.answer)
