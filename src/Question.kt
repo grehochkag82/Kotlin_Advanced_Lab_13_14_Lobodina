@@ -23,9 +23,8 @@ data class Question<T>(
     val answer: T,
     val difficulty: Difficulty
 )
-
-fun main(){
-    val question1= Question<String>(
+class Quiz {
+    val question1 = Question<String>(
         "Речка спятика с ума - По домам пошла сама. ___",
         "водопровод",
         Difficulty.MEDIUM
@@ -40,7 +39,14 @@ fun main(){
         28,
         Difficulty.HARD
     )
-    println(question1.toString())
-    println(question2.answer)
-    println(question3.answer)
+
+    companion object StudentProgress{
+        var total: Int=10
+        var answered: Int =3
+    }
+}
+fun main(){
+
+
+    println("${Quiz.answered} of ${Quiz.total} answered.")
 }
